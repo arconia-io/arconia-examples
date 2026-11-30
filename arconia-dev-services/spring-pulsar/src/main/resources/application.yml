@@ -3,8 +3,10 @@ spring:
     name: spring-apache-pulsar
   pulsar:
     client:
+      # Deprecated Spring Boot property. module deprecated in favor of pulsar-spring
       service-url: pulsar://localhost:6650
     admin:
+      # Deprecated Spring Boot property. module deprecated in favor of pulsar-spring
       service-url: http://localhost:8080
 
 arconia:

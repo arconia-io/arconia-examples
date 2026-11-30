@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+vars:
+  # Max number of projects processed concurrently. Override with: task <name> PARALLELISM=10
+  PARALLELISM: 5
+  SPRING_BOOT_VERSION: '4.2'
+  ARCONIA_VERSION: '0.33'
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  run:
+    desc: "Run a command in every Gradle project, in parallel. Usage: task run -- 'arconia update gradle'"
+    silent: true
+    vars:
+      CMD: '{{.CMD | default (.CLI_ARGS_LIST | join " ")}}'
+    env:
+      RUN_CMD: '{{.CMD}}'
+    preconditions:
+      - sh: '[ -n "$RUN_CMD" ]'
+        msg: "Usage: task run -- '<command>'  (example: task run -- 'arconia update gradle')"
+    cmds:
+      - |
+        set -u
+        logs_dir="$(mktemp -d)"
+        trap 'rm -rf "$logs_dir"' EXIT
+
+        projects="$(find . -maxdepth 3 -name 'settings.gradle*' -type f -not -path './.devenv/*' \
+          | xargs -n1 dirname | sort -u)"
+
+        echo "Running '$RUN_CMD' in $(echo "$projects" | wc -l | tr -d ' ') projects (parallelism: {{.PARALLELISM}})"
+        echo "---"
+
+        echo "$projects" | LOGS_DIR="$logs_dir" xargs -P {{.PARALLELISM}} -I{} bash -c '
+          project_dir="$1"
+          log_file="$LOGS_DIR/$(echo "$project_dir" | tr "/." "__").log"
+          if (cd "$project_dir" && eval "$RUN_CMD") > "$log_file" 2>&1; then
+            echo "[OK]     $project_dir"
+          else
+            echo "[FAILED] $project_dir"
+            touch "$log_file.failed"
+          fi
+        ' _ {}
+
+        # Print each project output as a whole block, in a stable order.
+        failures=""
+        for project_dir in $projects; do
+          log_file="$logs_dir/$(echo "$project_dir" | tr "/." "__").log"
+          echo "==> $project_dir"
+          cat "$log_file"
+          if [ -e "$log_file.failed" ]; then failures="$failures  - $project_dir\n"; fi
+        done
+        echo "---"
+
+        if [ -n "$failures" ]; then
+          printf 'Command failed in:\n%b' "$failures"
+          exit 1
+        fi
+        echo "Command succeeded in all projects."
+
+  update-gradle:
+    desc: Update the Gradle wrapper in all projects
+    cmds:
+      - task: run
+        vars: { CMD: 'arconia update gradle' }
+
+  update-spring-boot:
+    desc: "Update Spring Boot in all projects (default: {{.SPRING_BOOT_VERSION}}). Override with SPRING_BOOT_VERSION=x.y"
+    cmds:
+      - task: run
+        vars: { CMD: 'arconia update spring-boot --to-version {{.SPRING_BOOT_VERSION}}' }
+
+  update-arconia:
+    desc: "Update Arconia in all projects (default: {{.ARCONIA_VERSION}}). Override with ARCONIA_VERSION=x.y"
+    cmds:
+      - task: run
+        vars: { CMD: 'arconia update framework --to-version {{.ARCONIA_VERSION}}' }

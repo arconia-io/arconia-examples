@@ -3,6 +3,7 @@
 {
   # https://devenv.sh/packages/
   packages = [
+    pkgs.go-task
     pkgs.httpie
   ];
 

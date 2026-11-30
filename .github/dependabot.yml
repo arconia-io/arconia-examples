@@ -23,7 +23,6 @@ updates:
       - "/arconia-multitenancy/tenant-details-properties"
       - "/arconia-multitenancy/web-http-server"
       - "/arconia-openinference"
-      - "/arconia-opentelemetry/logging-log4j2"
       - "/arconia-opentelemetry/observability-signals"
       - "/arconia-opentelemetry/spring-ai-langfuse"
       - "/arconia-opentelemetry/spring-ai-langsmith"

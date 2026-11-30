@@ -39,7 +39,6 @@ A collection of examples and sample applications showcasing the features of
 
 ## 🔭&nbsp; Observability
 
-- [OpenTelemetry Logging Log4j2](arconia-opentelemetry/logging-log4j2)
 - [OpenTelemetry Observability Signals](arconia-opentelemetry/observability-signals)
 - [Spring AI and Langfuse](arconia-opentelemetry/spring-ai-langfuse)
 - [Spring AI and LangSmith](arconia-opentelemetry/spring-ai-langsmith)

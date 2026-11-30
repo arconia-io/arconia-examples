@@ -44,7 +44,7 @@ dependencies {
 
 dependencyManagement {
 	imports {
-		mavenBom "io.arconia:arconia-bom:0.32.0"
+		mavenBom "io.arconia:arconia-bom:0.33.0-SNAPSHOT"
 	}
 }
 

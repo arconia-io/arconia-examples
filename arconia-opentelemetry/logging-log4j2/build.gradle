@@ -37,13 +37,14 @@ dependencies {
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-lgtm'
 
-	testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test"
+	testImplementation "io.arconia:arconia-opentelemetry-spring-boot-starter-test"
+    testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test"
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 dependencyManagement {
 	imports {
-		mavenBom "io.arconia:arconia-bom:0.32.0"
+		mavenBom "io.arconia:arconia-bom:0.33.0-SNAPSHOT"
 	}
 }
 

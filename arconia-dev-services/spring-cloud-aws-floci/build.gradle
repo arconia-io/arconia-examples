@@ -30,6 +30,7 @@ dependencies {
 	implementation 'io.awspring.cloud:spring-cloud-aws-starter-s3'
 	implementation 'io.awspring.cloud:spring-cloud-aws-starter-sqs'
 
+	developmentOnly 'io.arconia:arconia-dev'
 	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-floci'
 
 	testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test"

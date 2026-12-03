@@ -5,7 +5,7 @@ vars:
   # Max number of projects processed concurrently. Override with: task <name> PARALLELISM=10
   PARALLELISM: 5
   SPRING_BOOT_VERSION: '4.2'
-  ARCONIA_VERSION: '0.33'
+  ARCONIA_VERSION: '0.34'
 
 tasks:
   default:

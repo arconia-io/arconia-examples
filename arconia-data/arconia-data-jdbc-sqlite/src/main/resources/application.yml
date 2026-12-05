@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: arconia-data-jdbc-sqlite
+  datasource:
+    url: "jdbc:sqlite:books.db?journal_mode=WAL&synchronous=NORMAL&busy_timeout=5000&foreign_keys=true"

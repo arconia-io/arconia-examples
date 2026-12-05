@@ -8,6 +8,10 @@ A collection of examples and sample applications showcasing the features of
 * Java 25
 * Podman/Docker
 
+## 🗄️&nbsp; Data
+
+- [Spring Data JDBC SQLite](arconia-data/arconia-data-jdbc-sqlite)
+
 ## 🚀&nbsp; Dev Services
 
 - [Spring Cloud AWS Floci](arconia-dev-services/spring-cloud-aws-floci)

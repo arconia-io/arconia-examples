@@ -20,6 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         project: [
+          arconia-data/arconia-data-jdbc-sqlite,
           arconia-dev-services/spring-cloud-aws-floci,
           arconia-dev-services/spring-data-jdbc-postgresql,
           arconia-dev-services/spring-data-jdbc-postgresql-volume,

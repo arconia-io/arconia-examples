@@ -32,7 +32,7 @@ dependencies {
 	implementation 'io.awspring.cloud:spring-cloud-aws-starter-sqs'
 
 	developmentOnly 'io.arconia:arconia-dev'
-	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-floci'
+	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-floci-aws'
 
 	testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test"
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

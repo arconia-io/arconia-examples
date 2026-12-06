@@ -5,8 +5,6 @@ spring:
 arconia:
   dev:
     services:
-      floci:
-        image-name: floci/floci:2.6.0-compat
-        resources:
-          - source-path: classpath:floci/init.sh
-            container-path: /etc/floci/init/ready.d/init.sh
+      floci-aws:
+        init-script-paths:
+          - floci/init.sh

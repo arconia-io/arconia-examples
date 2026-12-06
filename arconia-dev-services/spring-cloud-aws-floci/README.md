@@ -1,6 +1,6 @@
-# Arconia Floci Dev Services with Spring Cloud AWS
+# Arconia Floci AWS Dev Services with Spring Cloud AWS
 
-Application that demonstrates the use of [Arconia Dev Services](https://docs.arconia.io/arconia/latest/index.html) for [Floci](https://docs.arconia.io/arconia/latest/dev-services/floci/) with Spring Cloud AWS. When running the application in dev mode or integration tests, a Floci instance will be automatically started using Testcontainers and the AWS connection details will be automatically configured. As a developer, all you need to do is to add the `arconia-dev-services-floci` dependency to your project. Everything else is taken care of by the Arconia framework, building on top of Spring Boot's support for Testcontainers.
+Application that demonstrates the use of [Arconia Dev Services](https://docs.arconia.io/arconia/latest/index.html) for [Floci AWS](https://docs.arconia.io/arconia/latest/dev-services/floci-aws/) with Spring Cloud AWS. When running the application in dev mode or integration tests, a Floci instance will be automatically started using Testcontainers and the AWS connection details will be automatically configured. As a developer, all you need to do is to add the `arconia-dev-services-floci-aws` dependency to your project. Everything else is taken care of by the Arconia framework, building on top of Spring Boot's support for Testcontainers.
 
 The application showcases three AWS services:
 
@@ -27,7 +27,7 @@ Alternatively, you can use the [Arconia CLI](https://docs.arconia.io/arconia-cli
 arconia dev
 ```
 
-Under the hood, the Arconia framework will automatically spin up a [Floci](https://docs.arconia.io/arconia/latest/dev-services/floci/) instance using Testcontainers (see [Arconia Dev Services](https://docs.arconia.io/arconia/latest/dev-services/) for more information).
+Under the hood, the Arconia framework will automatically spin up a [Floci](https://docs.arconia.io/arconia/latest/dev-services/floci-aws/) instance using Testcontainers (see [Arconia Dev Services](https://docs.arconia.io/arconia/latest/dev-services/) for more information).
 
 The application will be accessible at http://localhost:8080.
 

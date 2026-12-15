@@ -53,11 +53,17 @@ The audiobooks are guarded by the `audiobooks` flag, which is off. You get a `40
 http :8080/books/audiobooks
 ```
 
-The previews are guarded by the `previews` flag, which is only on for the `dk` and `se` regions. The region of the request is added to the evaluation context by the `@FeatureGate` annotation:
+The previews are guarded by the `previews` flag, which is only on for the `dk` and `it` regions. The region of the request is added to the evaluation context by the `@FeatureGate` annotation:
 
 ```shell
 http :8080/books/9780547928227/preview region==dk
-http :8080/books/9780547928227/preview region==it
+http :8080/books/9780547928227/preview region==se
+```
+
+The flags are regular configuration properties, so you can override them from any property source of Spring Boot. For example, turn the audiobooks on with an environment variable when you start the application, and call the endpoint again:
+
+```shell
+ARCONIA_OPENFEATURE_FLAGS_AUDIOBOOKS_ENABLED=true ./gradlew bootRun
 ```
 
 The state of the provider is part of the health of the application:

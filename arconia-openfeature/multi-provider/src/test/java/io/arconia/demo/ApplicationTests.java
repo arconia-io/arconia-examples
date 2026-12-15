@@ -25,7 +25,7 @@ class ApplicationTests {
 		restTestClient.get().uri("/banner")
 			.exchange()
 			.expectStatus().isOk()
-			.expectBody(String.class).isEqualTo("Autumn sale: 20% off every book");
+			.expectBody(String.class).isEqualTo("Winter sale: 42% off every book");
 	}
 
 	@Test
@@ -56,7 +56,7 @@ class ApplicationTests {
 		restTestClient.get().uri("/books/9780547928227/preview?region=dk")
 			.exchange()
 			.expectStatus().isOk();
-		restTestClient.get().uri("/books/9780547928227/preview?region=it")
+		restTestClient.get().uri("/books/9780547928227/preview?region=se")
 			.exchange()
 			.expectStatus().isEqualTo(HttpStatus.NOT_FOUND);
 	}

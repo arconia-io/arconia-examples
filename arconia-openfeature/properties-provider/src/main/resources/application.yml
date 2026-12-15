@@ -6,7 +6,7 @@ arconia:
   openfeature:
     flags:
       banner-text:
-        value: "Autumn sale: 20% off every book"
+        value: "Winter sale: 42% off every book"
       books-page-size:
         value: 3
       recommendations:
@@ -16,7 +16,7 @@ arconia:
       previews:
         when:
           attributes:
-            region: dk, se
+            region: dk, it
 
 management:
   endpoint:

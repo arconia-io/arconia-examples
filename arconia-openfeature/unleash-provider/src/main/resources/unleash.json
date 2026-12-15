@@ -14,8 +14,8 @@
       "parameters": { "rollout": "100", "stickiness": "default", "groupId": "banner-text" },
       "constraints": [],
       "variants": [
-        { "name": "autumn-sale", "weight": 1000, "weightType": "variable", "stickiness": "default",
-          "payload": { "type": "string", "value": "Autumn sale: 20% off every book" } }
+        { "name": "winter-sale", "weight": 1000, "weightType": "variable", "stickiness": "default",
+          "payload": { "type": "string", "value": "Winter sale: 42% off every book" } }
       ]
     },
     {
@@ -36,7 +36,7 @@
       "featureName": "previews",
       "sortOrder": 0,
       "parameters": {},
-      "constraints": [ { "contextName": "region", "operator": "IN", "values": [ "dk", "se" ] } ],
+      "constraints": [ { "contextName": "region", "operator": "IN", "values": [ "dk", "it" ] } ],
       "variants": []
     }
   ],

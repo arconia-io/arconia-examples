@@ -62,7 +62,7 @@ class BookController {
 		new Book("9780261102385", "The Lord of the Rings"),
 		new Book("9780140449136", "The Odyssey"),
 		new Book("9780140275360", "The Iliad"),
-		new Book("9780141439518", "Pride and Prejudice"));
+		new Book("9780307957832", "His Dark Materials"));
 
 	private final Client featureFlags;
 
@@ -77,21 +77,21 @@ class BookController {
 		return BOOKS.stream().limit(pageSize).toList();
 	}
 
-	// A feature that is on: the method runs.
+	// A feature guarded by a flag: the method only runs when the flag is on.
 	@GetMapping("/recommendations")
 	@FeatureGate("recommendations")
 	List<Book> recommendations() {
 		return BOOKS.subList(0, 2);
 	}
 
-	// A feature that is off: the request gets a 404 Not Found, as if the endpoint didn't exist.
+	// When the flag is off, the request gets a 404 Not Found, as if the endpoint didn't exist.
 	@GetMapping("/audiobooks")
 	@FeatureGate("audiobooks")
 	List<Book> audiobooks() {
 		return BOOKS;
 	}
 
-	// A feature that is on for some regions only: the region of the request is added to the evaluation context.
+	// A feature that can be on for some regions only: the region of the request is added to the evaluation context.
 	@GetMapping("/{isbn}/preview")
 	@FeatureGate(key = "previews", attributes = "{region: #region}")
 	String preview(@PathVariable String isbn, @RequestParam String region) {

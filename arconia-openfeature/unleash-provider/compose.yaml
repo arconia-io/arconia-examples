@@ -1,5 +1,5 @@
-# Unleash with the flags of the application, for running the native executable.
-# In dev mode and in the tests, the Arconia Dev Service for Unleash takes care of this.
+# Unleash with the flags of the application, and Grafana LGTM for its telemetry, for running
+# the native executable. In dev mode, the Arconia Dev Services take care of this.
 services:
   unleash:
     image: unleashorg/unleash-server:8.3.1
@@ -18,6 +18,12 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+
+  lgtm:
+    image: grafana/otel-lgtm:0.43.0
+    ports:
+      - "3000:3000"
+      - "4318:4318"
 
   postgres:
     image: postgres:19.0-alpine

@@ -64,14 +64,20 @@ The `audiobooks` flag is on in the properties, but off in Unleash. Unleash comes
 http :8080/books/audiobooks
 ```
 
-The previews are guarded by the `previews` flag, which has a constraint in Unleash: it's only on for the `dk` and `se` regions. The region of the request is added to the evaluation context by the `@FeatureGate` annotation:
+The previews are guarded by the `previews` flag, which has a constraint in Unleash: it's only on for the `dk` and `it` regions. The region of the request is added to the evaluation context by the `@FeatureGate` annotation:
 
 ```shell
 http :8080/books/9780547928227/preview region==dk
-http :8080/books/9780547928227/preview region==it
+http :8080/books/9780547928227/preview region==se
 ```
 
-The state of each provider is part of the health of the application. If Unleash can't be reached, the properties still serve their flags:
+The order of the providers decides which value wins. Start the application with the properties first, and they override Unleash: the audiobooks are on, and the banner text comes from the properties:
+
+```shell
+./gradlew bootRun --args='--arconia.openfeature.provider=properties,unleash'
+```
+
+The state of each provider is part of the health of the application. If Unleash can't be reached when the application starts, the properties still serve their flags:
 
 ```shell
 http :8080/actuator/health/openfeature

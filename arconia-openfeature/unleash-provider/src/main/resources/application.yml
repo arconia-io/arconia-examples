@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: openfeature-unleash-provider
+
+arconia:
+  dev:
+    services:
+      unleash:
+        import-path: classpath:unleash.json
+
+management:
+  endpoint:
+    health:
+      show-details: always

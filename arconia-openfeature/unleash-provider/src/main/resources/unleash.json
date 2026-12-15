@@ -1,0 +1,57 @@
+{
+  "features": [
+    { "name": "banner-text", "type": "experiment", "project": "default" },
+    { "name": "books-page-size", "type": "operational", "project": "default" },
+    { "name": "recommendations", "type": "release", "project": "default" },
+    { "name": "audiobooks", "type": "release", "project": "default" },
+    { "name": "previews", "type": "permission", "project": "default" }
+  ],
+  "featureStrategies": [
+    {
+      "name": "flexibleRollout",
+      "featureName": "banner-text",
+      "sortOrder": 0,
+      "parameters": { "rollout": "100", "stickiness": "default", "groupId": "banner-text" },
+      "constraints": [],
+      "variants": [
+        { "name": "autumn-sale", "weight": 1000, "weightType": "variable", "stickiness": "default",
+          "payload": { "type": "string", "value": "Autumn sale: 20% off every book" } }
+      ]
+    },
+    {
+      "name": "flexibleRollout",
+      "featureName": "books-page-size",
+      "sortOrder": 0,
+      "parameters": { "rollout": "100", "stickiness": "default", "groupId": "books-page-size" },
+      "constraints": [],
+      "variants": [
+        { "name": "short", "weight": 1000, "weightType": "variable", "stickiness": "default",
+          "payload": { "type": "number", "value": "3" } }
+      ]
+    },
+    { "name": "default", "featureName": "recommendations", "sortOrder": 0, "parameters": {}, "constraints": [], "variants": [] },
+    { "name": "default", "featureName": "audiobooks", "sortOrder": 0, "parameters": {}, "constraints": [], "variants": [] },
+    {
+      "name": "default",
+      "featureName": "previews",
+      "sortOrder": 0,
+      "parameters": {},
+      "constraints": [ { "contextName": "region", "operator": "IN", "values": [ "dk", "se" ] } ],
+      "variants": []
+    }
+  ],
+  "featureEnvironments": [
+    { "enabled": true, "featureName": "banner-text", "environment": "development", "name": "banner-text" },
+    { "enabled": true, "featureName": "books-page-size", "environment": "development", "name": "books-page-size" },
+    { "enabled": true, "featureName": "recommendations", "environment": "development", "name": "recommendations" },
+    { "enabled": false, "featureName": "audiobooks", "environment": "development", "name": "audiobooks" },
+    { "enabled": true, "featureName": "previews", "environment": "development", "name": "previews" }
+  ],
+  "contextFields": [
+    { "name": "region", "description": "Region the request comes from", "stickiness": false, "sortOrder": 10, "legalValues": [] }
+  ],
+  "featureTags": [],
+  "segments": [],
+  "tagTypes": [],
+  "dependencies": []
+}

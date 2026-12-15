@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: feature-flags
+
+arconia:
+  openfeature:
+    flags:
+      # On for two tenants: they get this text, and the others the default text from the code.
+      banner-text:
+        value: "Autumn sale: 20% off every book"
+        when:
+          tenant-id: acme, zeppelin
+      # On for one tenant only.
+      recommendations:
+        when:
+          tenant-id: acme

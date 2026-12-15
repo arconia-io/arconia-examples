@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: openfeature-multi-provider
+
+arconia:
+  openfeature:
+    # Unleash is asked first. A flag it doesn't know gets its value from the properties.
+    provider: unleash, properties
+    flags:
+      # Only defined here, so the value comes from the properties.
+      books-page-size:
+        value: 3
+      # Also defined in Unleash, which takes precedence: these values are never used.
+      banner-text:
+        value: "Welcome to the bookshop"
+      audiobooks:
+        enabled: true
+  dev:
+    services:
+      unleash:
+        import-path: classpath:unleash.json
+
+management:
+  endpoint:
+    health:
+      show-details: always

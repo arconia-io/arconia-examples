@@ -35,8 +35,15 @@ A collection of examples and sample applications showcasing the features of
 - [Document Processing](arconia-docling/document-processing)
 - [Retrieval Augmented Generation](arconia-docling/retrieval-augmented-generation)
 
+## 🚩&nbsp; Feature Flags
+
+- [OpenFeature with Multiple Providers](arconia-openfeature/multi-provider)
+- [OpenFeature with the Properties Provider](arconia-openfeature/properties-provider)
+- [OpenFeature with the Unleash Provider](arconia-openfeature/unleash-provider)
+
 ## 🏢&nbsp; Multitenancy
 
+- [Feature Flags](arconia-multitenancy/feature-flags)
 - [Tenant Details Properties](arconia-multitenancy/tenant-details-properties)
 - [Tenant Details JDBC](arconia-multitenancy/tenant-details-jdbc)
 - [Web HTTP Server](arconia-multitenancy/web-http-server)

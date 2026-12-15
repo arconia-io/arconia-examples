@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: openfeature-properties-provider
+
+arconia:
+  openfeature:
+    flags:
+      banner-text:
+        value: "Autumn sale: 20% off every book"
+      books-page-size:
+        value: 3
+      recommendations:
+        enabled: true
+      audiobooks:
+        enabled: false
+      previews:
+        when:
+          attributes:
+            region: dk, se
+
+management:
+  endpoint:
+    health:
+      show-details: always

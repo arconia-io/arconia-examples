@@ -25,6 +25,7 @@ repositories {
 dependencies {
 	implementation 'io.arconia:arconia-ai-docling-document-reader'
 	implementation 'io.arconia:arconia-opentelemetry-spring-boot-starter'
+	implementation 'io.arconia:arconia-opentelemetry-ai-semantic-conventions'
 
 	implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
 	implementation 'org.springframework.ai:spring-ai-starter-vector-store-pgvector'

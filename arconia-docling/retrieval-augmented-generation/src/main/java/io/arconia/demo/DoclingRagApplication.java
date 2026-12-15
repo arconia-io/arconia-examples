@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import ai.docling.serve.api.DoclingServeApi;
-import io.arconia.ai.document.docling.DoclingDocumentReader;
+import io.arconia.docling.document.reader.DoclingDocumentReader;
 import jakarta.annotation.PostConstruct;
 
 import java.util.List;

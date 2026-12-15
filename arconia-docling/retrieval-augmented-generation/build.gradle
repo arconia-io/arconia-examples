@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-	implementation 'io.arconia:arconia-ai-docling-document-reader'
+	implementation 'io.arconia:arconia-docling-document-reader'
 	implementation 'io.arconia:arconia-opentelemetry-spring-boot-starter'
 	implementation 'io.arconia:arconia-opentelemetry-ai-semantic-conventions'
 

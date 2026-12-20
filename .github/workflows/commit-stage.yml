@@ -39,6 +39,7 @@ jobs:
           arconia-dev-services/spring-security-ldap-lldap,
           arconia-dev-services/spring-security-oauth2-client-keycloak,
           arconia-dev-services/spring-security-oauth2-resource-server-keycloak,
+          arconia-dev-ui/explore-and-extend,
           arconia-docling/document-processing,
           arconia-docling/retrieval-augmented-generation,
           arconia-multitenancy/feature-flags,

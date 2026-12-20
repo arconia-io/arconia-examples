@@ -1,0 +1,4 @@
+spring:
+  flyway:
+    # Adds a button to the Dev UI that drops the whole schema. Only allow it in development.
+    clean-disabled: false

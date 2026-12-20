@@ -39,6 +39,12 @@ Each example is a standalone project, with instructions in its own README.
 | [Keycloak with Spring Security OAuth2 Client](arconia-dev-services/spring-security-oauth2-client-keycloak) | Login with OpenID Connect, and no OAuth2 configuration |
 | [Keycloak with Spring Security OAuth2 Resource Server](arconia-dev-services/spring-security-oauth2-resource-server-keycloak) | An API protected with access tokens, sharing Keycloak with the client |
 
+## 🧭&nbsp; Dev UI
+
+| Example | What it shows |
+|---|---|
+| [Exploring and extending the Dev UI](arconia-dev-ui/explore-and-extend) | The built-in features, plus a page and a module card added by the application |
+
 ## 🦆&nbsp; Docling
 
 | Example | What it shows |

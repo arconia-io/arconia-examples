@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: dev-ui-explore-and-extend
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics

@@ -1,0 +1,63 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.2.1'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'org.graalvm.buildtools.native' version '1.1.21'
+	id 'org.cyclonedx.bom' version '3.6.1'
+}
+
+group = 'io.arconia.demo'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+}
+
+repositories {
+	mavenCentral()
+	mavenLocal()
+	maven {
+		url = uri('https://central.sonatype.com/repository/maven-snapshots/')
+	}
+}
+
+dependencies {
+	implementation 'io.arconia:arconia-spring-boot-starter'
+
+	implementation 'org.springframework.boot:spring-boot-starter-ldap'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.springframework.security:spring-security-ldap'
+
+	developmentOnly 'io.arconia:arconia-dev'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-lldap'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-ldap-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+dependencyManagement {
+	imports {
+		mavenBom 'io.arconia:arconia-bom:1.0.0-SNAPSHOT'
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.compilerArgs.add('-parameters')
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+tasks.named('bootBuildImage') {
+	builder = 'docker.io/paketobuildpacks/ubuntu-resolute-builder'
+	runImage = 'docker.io/paketobuildpacks/ubuntu-resolute-run-tiny'
+}

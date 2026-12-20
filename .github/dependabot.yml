@@ -15,6 +15,7 @@ updates:
       - "/arconia-dev-services/spring-data-redis"
       - "/arconia-dev-services/spring-kafka"
       - "/arconia-dev-services/spring-rabbitmq"
+      - "/arconia-dev-services/spring-security-ldap-lldap"
       - "/arconia-dev-services/spring-security-oauth2-client-keycloak"
       - "/arconia-dev-services/spring-security-oauth2-resource-server-keycloak"
       - "/arconia-docling/document-processing"

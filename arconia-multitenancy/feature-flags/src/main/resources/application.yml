@@ -1,6 +1,6 @@
 spring:
   application:
-    name: feature-flags
+    name: multitenancy-feature-flags
 
 arconia:
   openfeature:

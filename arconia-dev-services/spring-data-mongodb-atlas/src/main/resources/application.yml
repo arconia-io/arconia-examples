@@ -1,3 +1,19 @@
 spring:
   application:
     name: spring-data-mongodb-atlas
+
+  ai:
+    ollama:
+      embedding:
+        model: granite-embedding:30m
+      init:
+        pull-model-strategy: when-missing
+        # The application only uses the embedding model.
+        chat:
+          include: false
+        decision:
+          include: false
+
+    vectorstore:
+      mongodb:
+        initialize-schema: true

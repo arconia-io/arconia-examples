@@ -76,7 +76,7 @@ The application can be compiled to a native executable with [GraalVM](https://ww
 Then run it:
 
 ```shell
-build/native/nativeCompile/feature-flags
+build/native/nativeCompile/multitenancy-feature-flags
 ```
 
 The application will be accessible at http://localhost:8080, and you can call it as described above.

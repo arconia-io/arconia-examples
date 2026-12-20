@@ -1,59 +1,64 @@
 plugins {
-    id 'java'
-    id 'org.springframework.boot' version '4.2.1'
-    id 'io.spring.dependency-management' version '1.1.7'
-    id 'org.cyclonedx.bom' version '3.6.1'
+	id 'java'
+	id 'org.springframework.boot' version '4.2.1'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'org.cyclonedx.bom' version '3.6.1'
 }
 
 group = 'io.arconia.demo'
 version = '0.0.1-SNAPSHOT'
 
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
-    }
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
 }
 
 repositories {
-    mavenCentral()
-    maven {
-        url = uri("https://central.sonatype.com/repository/maven-snapshots/")
-    }
+	mavenCentral()
+	mavenLocal()
+	maven {
+		url = uri('https://central.sonatype.com/repository/maven-snapshots/')
+	}
 }
 
 dependencies {
-    implementation "io.arconia:arconia-spring-boot-starter"
-    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
-    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'io.arconia:arconia-spring-boot-starter'
 
-    developmentOnly 'io.arconia:arconia-dev'
-    developmentOnly 'org.springframework.boot:spring-boot-devtools'
-    testAndDevelopmentOnly 'io.arconia:arconia-dev-services-mongodb-atlas'
+	implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 
-    testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test"
-    testImplementation "org.springframework.boot:spring-boot-starter-data-mongodb-test"
-    testImplementation "org.springframework.boot:spring-boot-webtestclient"
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-}
+	implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
+	implementation 'org.springframework.ai:spring-ai-starter-vector-store-mongodb-atlas'
 
-tasks.named('test') {
-    useJUnitPlatform()
+	developmentOnly 'io.arconia:arconia-dev'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-mongodb-atlas'
+	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-ollama'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-data-mongodb-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 dependencyManagement {
-    imports {
-        mavenBom "io.arconia:arconia-bom:1.0.0-SNAPSHOT"
-    }
+	imports {
+		mavenBom 'io.arconia:arconia-bom:1.0.0-SNAPSHOT'
+		mavenBom 'org.springframework.ai:spring-ai-bom:2.1.1'
+	}
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.compilerArgs.add("-parameters")
+	options.compilerArgs.add('-parameters')
 }
 
 tasks.named('test') {
-    useJUnitPlatform()
+	useJUnitPlatform()
 }
 
 tasks.named('bootBuildImage') {
-    builder = "paketobuildpacks/builder-noble-java-tiny"
+	builder = 'docker.io/paketobuildpacks/ubuntu-resolute-builder'
+	runImage = 'docker.io/paketobuildpacks/ubuntu-resolute-run-tiny'
 }

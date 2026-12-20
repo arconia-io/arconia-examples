@@ -1,59 +1,76 @@
 package io.arconia.demo;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
-import org.springframework.boot.webtestclient.autoconfigure.AutoConfigureWebTestClient;
-import org.springframework.test.context.jdbc.Sql;
-import org.springframework.test.web.reactive.server.WebTestClient;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.test.web.servlet.client.RestTestClient;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@AutoConfigureWebTestClient
+@AutoConfigureRestTestClient
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
-@Sql(scripts = "/data.sql")
 class ApplicationTests {
 
 	@Autowired
-	private WebTestClient webTestClient;
+	private RestTestClient restTestClient;
 
 	@Test
-	void createAndReadBooks() {
-		var createdBook = webTestClient
-			.post()
-			.uri("/books")
-			.bodyValue(new Book("The Iliad"))
+	void createAndReadBook() {
+		Book createdBook = createBook(new NewBook("The Iliad", "Homer", List.of("epic", "poetry")));
+
+		restTestClient.get().uri("/books/{id}", createdBook.getId())
 			.exchange()
 			.expectStatus().isOk()
 			.expectBody(Book.class)
-			.value(book -> {
-				assertThat(book.getId()).isNotNull();
-				assertThat(book.getTitle()).isEqualTo("The Iliad");
-			})
+			.value(book -> assertThat(book.getTitle()).isEqualTo("The Iliad"));
+	}
+
+	@Test
+	void missingBookIsNotFound() {
+		restTestClient.get().uri("/books/999999")
+			.exchange()
+			.expectStatus().isNotFound();
+	}
+
+	@Test
+	void bookWithoutTitleIsRejected() {
+		restTestClient.post().uri("/books")
+			.body(new NewBook(null, "Homer", List.of("epic", "poetry")))
+			.exchange()
+			.expectStatus().isBadRequest();
+	}
+
+	@Test
+	void findBooksByGenre() {
+		createBook(new NewBook("The Hobbit", "J.R.R. Tolkien", List.of("fantasy", "adventure")));
+		createBook(new NewBook("Emma", "Jane Austen", List.of("romance")));
+
+		assertThat(getBooks("/books/genres/fantasy")).extracting(Book::getTitle).containsExactly("The Hobbit");
+		assertThat(getBooks("/books/genres/cooking")).isEmpty();
+	}
+
+	private Book createBook(NewBook newBook) {
+		Book book = restTestClient.post().uri("/books")
+			.body(newBook)
+			.exchange()
+			.expectStatus().isCreated()
+			.expectBody(Book.class)
 			.returnResult().getResponseBody();
+		assertThat(book).isNotNull();
+		return book;
+	}
 
-		assertThat(createdBook).isNotNull();
-
-		webTestClient
-			.get()
-			.uri("/books/%s".formatted(createdBook.getId()))
+	private List<Book> getBooks(String uri, Object... variables) {
+		return restTestClient.get().uri(uri, variables)
 			.exchange()
 			.expectStatus().isOk()
-			.expectBody(Book.class)
-			.value(book -> {
-				assertThat(book.getId()).isEqualTo(createdBook.getId());
-				assertThat(book.getTitle()).isEqualTo("The Iliad");
-			});
-		
-		webTestClient
-			.get()
-			.uri("/books")
-			.exchange()
-			.expectBodyList(Book.class)
-			.value(books -> {
-				assertThat(books).isNotEmpty();
-			});
+			.expectBody(new ParameterizedTypeReference<List<Book>>() {})
+			.returnResult().getResponseBody();
 	}
 
 }

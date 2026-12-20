@@ -1,6 +1,8 @@
-# Arconia Redis Dev Services with Spring Data Redis
+# Redis Dev Service with Spring Data Redis
 
-Application that demonstrates the use of [Arconia Dev Services](https://docs.arconia.io/arconia/latest/index.html) for [Redis](https://docs.arconia.io/arconia/latest/dev-services/redis/) with Spring Data Redis. When running the application in dev mode or integration tests, a Redis database will be automatically started using Testcontainers and the database connection details will be automatically configured. As a developer, all you need to do is to add the `arconia-dev-services-redis` dependency to your project. Everything else is taken care of by the Arconia framework, building on top of Spring Boot's support for Testcontainers.
+Application that demonstrates the use of [Arconia Dev Services](https://docs.arconia.io/arconia/latest/dev-services/) for [Redis](https://docs.arconia.io/arconia/latest/dev-services/redis/) with Spring Data Redis. Customers reserve a book for a limited time, and Redis removes each reservation on its own when its time is up.
+
+When running the application in dev mode or in the tests, Arconia starts Redis using Testcontainers and connects the application to it. All you need to do is to add the `arconia-dev-services-redis` dependency to your project.
 
 ## Pre-requisites
 
@@ -21,28 +23,40 @@ Alternatively, you can use the [Arconia CLI](https://docs.arconia.io/arconia-cli
 arconia dev
 ```
 
-Under the hood, the Arconia framework will automatically spin up a [Redis](https://docs.arconia.io/arconia/latest/dev-services/redis/) database server using Testcontainers (see [Arconia Dev Services](https://docs.arconia.io/arconia/latest/dev-services/) for more information).
+Under the hood, the Arconia framework will automatically spin up a [Redis](https://docs.arconia.io/arconia/latest/dev-services/redis/) database using Testcontainers (see [Arconia Dev Services](https://docs.arconia.io/arconia/latest/dev-services/) for more information).
 
 The application will be accessible at http://localhost:8080.
 
 ## Using the application
 
-Start by creating a book using the [httpie](https://httpie.io/) command line tool:
+> [!NOTE]
+> These examples use the [httpie](https://httpie.io) CLI to send HTTP requests.
+
+Reserve a book:
 
 ```shell
-http POST :8080/books title="The Hitchhiker's Guide to the Galaxy"
+http POST :8080/reservations book="The Hobbit" customer=isabella
 ```
 
-You can then retrieve the list of books:
+Get the reservation by its ID, with the seconds left:
 
 ```shell
-http GET :8080/books
+http :8080/reservations/{id}
 ```
 
-You can also retrieve a specific book by its ID (which is returned when you create a book):
+```json
+{
+    "book": "The Hobbit",
+    "customer": "isabella",
+    "id": "cbca7e7f-56a4-43ef-b6ab-3a2a7a0d2b3c",
+    "secondsLeft": 97
+}
+```
+
+A reservation lasts two minutes, as set by the `bookshop.reservation-time` property in `src/main/resources/application.yml`. Try again after that, and you get a `404 Not Found`. You can also cancel it earlier:
 
 ```shell
-http GET :8080/books/{id}
+http DELETE :8080/reservations/{id}
 ```
 
 ## Running the tests
@@ -59,4 +73,4 @@ Alternatively, you can use the [Arconia CLI](https://docs.arconia.io/arconia-cli
 arconia test
 ```
 
-The integration tests will automatically get the database connection details from the Arconia Dev Services and run against the Redis database started by Testcontainers.
+The tests run against a Redis container of their own, started by the Dev Service. There, a reservation only lasts a few seconds.

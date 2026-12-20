@@ -1,0 +1,7 @@
+# The tests don't call the chat model, so there's no need to download it.
+spring:
+  ai:
+    ollama:
+      init:
+        chat:
+          include: false

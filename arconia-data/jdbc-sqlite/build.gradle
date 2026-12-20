@@ -1,0 +1,67 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.2.1'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'org.graalvm.buildtools.native' version '1.1.21'
+	id 'org.cyclonedx.bom' version '3.6.1'
+}
+
+group = 'io.arconia.demo'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+}
+
+repositories {
+	mavenCentral()
+	mavenLocal()
+	maven {
+		url = uri('https://central.sonatype.com/repository/maven-snapshots/')
+	}
+}
+
+dependencies {
+	implementation 'io.arconia:arconia-spring-boot-starter'
+	implementation 'io.arconia:arconia-data-jdbc-sqlite-spring-boot-starter'
+
+	implementation 'org.springframework.boot:spring-boot-starter-flyway'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+	developmentOnly 'io.arconia:arconia-dev'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+	testImplementation 'io.arconia:arconia-data-jdbc-sqlite-spring-boot-starter-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-flyway-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+dependencyManagement {
+	imports {
+		mavenBom 'io.arconia:arconia-bom:1.0.0-SNAPSHOT'
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.compilerArgs.add('-parameters')
+}
+
+// The SQLite JDBC driver loads a native library, which Java allows only with native access enabled.
+tasks.named('bootRun') {
+	jvmArgs '--enable-native-access=ALL-UNNAMED'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+	jvmArgs '--enable-native-access=ALL-UNNAMED'
+}
+
+tasks.named('bootBuildImage') {
+	builder = 'docker.io/paketobuildpacks/ubuntu-resolute-builder'
+	runImage = 'docker.io/paketobuildpacks/ubuntu-resolute-run-tiny'
+}

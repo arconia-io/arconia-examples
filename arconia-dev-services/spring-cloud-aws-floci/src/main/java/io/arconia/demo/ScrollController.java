@@ -1,7 +1,13 @@
 package io.arconia.demo;
 
+import java.util.List;
+
 import io.awspring.cloud.s3.S3Template;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.S3Object;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -9,14 +15,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import software.amazon.awssdk.services.s3.S3Client;
-import software.amazon.awssdk.services.s3.model.S3Object;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/scrolls")
-public class ScrollController {
+class ScrollController {
 
 	static final String BUCKET = "magisterium-archives";
 
@@ -36,8 +38,11 @@ public class ScrollController {
 	}
 
 	@GetMapping("/{name}")
-	Scroll getScroll(@PathVariable String name) {
-		return s3Template.read(BUCKET, name, Scroll.class);
+	ResponseEntity<Scroll> getScroll(@PathVariable String name) {
+		if (!s3Template.objectExists(BUCKET, name)) {
+			return ResponseEntity.notFound().build();
+		}
+		return ResponseEntity.ok(s3Template.read(BUCKET, name, Scroll.class));
 	}
 
 	@GetMapping

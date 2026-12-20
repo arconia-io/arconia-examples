@@ -1,6 +1,6 @@
 spring:
   application:
-    name: document-processing
+    name: docling-document-processing
 
 management:
   endpoint:

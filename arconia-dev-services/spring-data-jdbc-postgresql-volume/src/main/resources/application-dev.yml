@@ -1,0 +1,10 @@
+# Only for dev mode, where Arconia activates the "dev" profile. The tests always start from an empty database.
+arconia:
+  dev:
+    services:
+      postgresql:
+        environment:
+          PGDATA: "/var/lib/postgresql/data/pgdata"
+        volumes:
+          - host-path: ./data
+            container-path: /var/lib/postgresql/data

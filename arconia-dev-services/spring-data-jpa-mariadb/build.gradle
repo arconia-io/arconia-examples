@@ -19,38 +19,40 @@ repositories {
 	mavenCentral()
 	mavenLocal()
 	maven {
-		url = uri("https://central.sonatype.com/repository/maven-snapshots/")
+		url = uri('https://central.sonatype.com/repository/maven-snapshots/')
 	}
 }
 
 dependencies {
-	implementation "io.arconia:arconia-spring-boot-starter"
-	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'io.arconia:arconia-spring-boot-starter'
 
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-flyway'
-    implementation 'org.flywaydb:flyway-mysql'
-	
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.flywaydb:flyway-mysql'
+
 	runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
 
 	developmentOnly 'io.arconia:arconia-dev'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
-    testAndDevelopmentOnly 'io.arconia:arconia-dev-services-mariadb'
+	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-mariadb'
 
-	testImplementation "org.springframework.boot:spring-boot-starter-data-jpa-test"
-    testImplementation "org.springframework.boot:spring-boot-starter-flyway-test"
-	testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test"
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-flyway-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 dependencyManagement {
 	imports {
-		mavenBom "io.arconia:arconia-bom:1.0.0-SNAPSHOT"
+		mavenBom 'io.arconia:arconia-bom:1.0.0-SNAPSHOT'
 	}
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.compilerArgs.add("-parameters")
+	options.compilerArgs.add('-parameters')
 }
 
 tasks.named('test') {
@@ -59,5 +61,5 @@ tasks.named('test') {
 
 tasks.named('bootBuildImage') {
 	builder = 'docker.io/paketobuildpacks/ubuntu-resolute-builder'
-    runImage = 'docker.io/paketobuildpacks/ubuntu-resolute-run-tiny'
+	runImage = 'docker.io/paketobuildpacks/ubuntu-resolute-run-tiny'
 }

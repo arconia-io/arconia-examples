@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         project: [
-          arconia-data/arconia-data-jdbc-sqlite,
+          arconia-data/jdbc-sqlite,
           arconia-dev-services/spring-cloud-aws-floci,
           arconia-dev-services/spring-data-jdbc-postgresql,
           arconia-dev-services/spring-data-jdbc-postgresql-volume,
@@ -39,15 +39,15 @@ jobs:
           arconia-multitenancy/feature-flags,
           arconia-multitenancy/tenant-details-jdbc,
           arconia-multitenancy/tenant-details-properties,
-          arconia-multitenancy/web-http-server,
+          arconia-multitenancy/tenant-resolution,
           arconia-openfeature/multi-provider,
           arconia-openfeature/properties-provider,
           arconia-openfeature/unleash-provider,
-          arconia-openinference,
-          arconia-opentelemetry/observability-signals,
+          arconia-opentelemetry/logs-metrics-traces,
           arconia-opentelemetry/spring-ai-langfuse,
           arconia-opentelemetry/spring-ai-langsmith,
           arconia-opentelemetry/spring-ai-openlit,
+          arconia-opentelemetry/spring-ai-phoenix,
           arconia-opentelemetry/spring-ai-traceloop
         ]
     steps:

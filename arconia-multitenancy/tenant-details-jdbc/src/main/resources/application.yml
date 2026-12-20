@@ -1,19 +1,20 @@
 spring:
   application:
-    name: tenant-details-properties
+    name: multitenancy-tenant-details-jdbc
 
 management:
   endpoints:
     web:
       exposure:
-        include: "*"
-  endpoint:
-    health:
-      show-details: always
-      show-components: always
+        include: health, tenants
 
 arconia:
   multitenancy:
     details:
       jdbc:
         initialize-schema: always
+    resolution:
+      http:
+        filter:
+          additional-ignore-paths:
+            - /admin/**

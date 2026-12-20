@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: multitenancy-tenant-resolution
+
+arconia:
+  multitenancy:
+    resolution:
+      http:
+        # The tenant comes from the first of these that the request has.
+        resolution-mode: subdomain, header, cookie
+        subdomain:
+          pattern: "{tenant}.localhost"

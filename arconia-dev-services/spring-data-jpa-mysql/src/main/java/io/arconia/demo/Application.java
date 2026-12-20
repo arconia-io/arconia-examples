@@ -1,39 +1,34 @@
 package io.arconia.demo;
 
 import java.util.List;
-import java.util.Optional;
-
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.annotation.Bean;
-import org.springframework.data.repository.ListCrudRepository;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.function.RouterFunction;
-import org.springframework.web.servlet.function.RouterFunctions;
-import org.springframework.web.servlet.function.ServerResponse;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.ListCrudRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
 @SpringBootApplication
 public class Application {
 
 	static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
-	}
-
-	@Bean
-	RouterFunction<ServerResponse> router() {
-		return RouterFunctions.route()
-			.GET("/", _ -> ServerResponse.ok().body("Hello, Arconia!"))
-			.build();
 	}
 
 }
@@ -44,33 +39,51 @@ class Book {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+
 	private String title;
 
-	public Book() {}
+	private String author;
 
-	public Book(String title) {
+	private String description;
+
+	protected Book() {}
+
+	Book(String title, String author, String description) {
 		this.title = title;
+		this.author = author;
+		this.description = description;
 	}
 
 	public Long getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
-		this.id = id;
-	}
-
 	public String getTitle() {
 		return title;
 	}
 
-	public void setTitle(String title) {
-		this.title = title;
+	public String getAuthor() {
+		return author;
+	}
+
+	public String getDescription() {
+		return description;
 	}
 
 }
 
-interface BookRepository extends ListCrudRepository<Book, Long> {}
+record NewBook(@NotBlank String title, @NotBlank String author, @NotBlank String description) {}
+
+interface BookRepository extends ListCrudRepository<Book, Long> {
+
+	// MySQL sorts the results by relevance.
+	@Query(value = """
+		SELECT * FROM book
+		WHERE MATCH(title, description) AGAINST (:query IN NATURAL LANGUAGE MODE)
+		""", nativeQuery = true)
+	List<Book> search(String query);
+
+}
 
 @RestController
 @RequestMapping("/books")
@@ -88,13 +101,19 @@ class BookController {
 	}
 
 	@GetMapping("/{id}")
-	Optional<Book> getBookById(@PathVariable("id") Long id) {
-		return bookRepository.findById(id);
+	ResponseEntity<Book> getBookById(@PathVariable Long id) {
+		return ResponseEntity.of(bookRepository.findById(id));
 	}
 
 	@PostMapping
-	Book createBook(@RequestBody Book book) {
-		return bookRepository.save(book);
+	@ResponseStatus(HttpStatus.CREATED)
+	Book createBook(@Valid @RequestBody NewBook book) {
+		return bookRepository.save(new Book(book.title(), book.author(), book.description()));
+	}
+
+	@GetMapping("/search")
+	List<Book> searchBooks(@RequestParam String query) {
+		return bookRepository.search(query);
 	}
 
 }

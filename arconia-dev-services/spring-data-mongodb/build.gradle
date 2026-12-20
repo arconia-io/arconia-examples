@@ -19,43 +19,42 @@ repositories {
 	mavenCentral()
 	mavenLocal()
 	maven {
-		url = uri("https://central.sonatype.com/repository/maven-snapshots/")
+		url = uri('https://central.sonatype.com/repository/maven-snapshots/')
 	}
 }
 
 dependencies {
-	implementation "io.arconia:arconia-spring-boot-starter"
-    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+	implementation 'io.arconia:arconia-spring-boot-starter'
+
+	implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 
 	developmentOnly 'io.arconia:arconia-dev'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
-    testAndDevelopmentOnly 'io.arconia:arconia-dev-services-mongodb'
+	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-mongodb'
 
-	testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test"
-	testImplementation "org.springframework.boot:spring-boot-starter-data-mongodb-test"
-	testImplementation "org.springframework.boot:spring-boot-webtestclient"
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testImplementation 'org.springframework.boot:spring-boot-starter-data-mongodb-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+dependencyManagement {
+	imports {
+		mavenBom 'io.arconia:arconia-bom:1.0.0-SNAPSHOT'
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.compilerArgs.add('-parameters')
 }
 
 tasks.named('test') {
 	useJUnitPlatform()
 }
 
-dependencyManagement {
-    imports {
-        mavenBom "io.arconia:arconia-bom:1.0.0-SNAPSHOT"
-    }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.compilerArgs.add("-parameters")
-}
-
-tasks.named('test') {
-    useJUnitPlatform()
-}
-
 tasks.named('bootBuildImage') {
-    builder = "paketobuildpacks/builder-noble-java-tiny"
+	builder = 'docker.io/paketobuildpacks/ubuntu-resolute-builder'
+	runImage = 'docker.io/paketobuildpacks/ubuntu-resolute-run-tiny'
 }

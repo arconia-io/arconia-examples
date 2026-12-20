@@ -1,6 +1,7 @@
 package io.arconia.demo;
 
 import io.awspring.cloud.sqs.operations.SqsTemplate;
+
 import org.springframework.stereotype.Component;
 
 @Component

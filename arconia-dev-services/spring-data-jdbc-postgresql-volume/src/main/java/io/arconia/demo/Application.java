@@ -1,26 +1,33 @@
 package io.arconia.demo;
 
 import java.util.List;
-import java.util.Optional;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.jdbc.core.dialect.JdbcPostgresDialect;
 import org.springframework.data.repository.ListCrudRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.function.RouterFunction;
-import org.springframework.web.servlet.function.RouterFunctions;
-import org.springframework.web.servlet.function.ServerResponse;
 
 @SpringBootApplication
 public class Application {
+
+	private static final Logger logger = LoggerFactory.getLogger(Application.class);
 
 	static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
@@ -33,15 +40,15 @@ public class Application {
 	}
 
 	@Bean
-	RouterFunction<ServerResponse> router() {
-		return RouterFunctions.route()
-			.GET("/", _ -> ServerResponse.ok().body("Hello, Arconia!"))
-			.build();
+	ApplicationRunner reportExistingBooks(BookRepository bookRepository) {
+		return _ -> logger.info("Books in the database at startup: {}", bookRepository.count());
 	}
 
 }
 
-record Book(@Id Long id, String title) {}
+record Book(@Id Long id, String title, String author) {}
+
+record NewBook(@NotBlank String title, @NotBlank String author) {}
 
 interface BookRepository extends ListCrudRepository<Book, Long> {}
 
@@ -61,13 +68,14 @@ class BookController {
 	}
 
 	@GetMapping("/{id}")
-	Optional<Book> getBookById(@PathVariable("id") Long id) {
-		return bookRepository.findById(id);
+	ResponseEntity<Book> getBookById(@PathVariable Long id) {
+		return ResponseEntity.of(bookRepository.findById(id));
 	}
 
 	@PostMapping
-	Book createBook(@RequestBody Book book) {
-		return bookRepository.save(book);
+	@ResponseStatus(HttpStatus.CREATED)
+	Book createBook(@Valid @RequestBody NewBook book) {
+		return bookRepository.save(new Book(null, book.title(), book.author()));
 	}
 
 }

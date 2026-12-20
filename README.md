@@ -8,52 +8,66 @@ A collection of examples and sample applications showcasing the features of
 * Java 25
 * Podman/Docker
 
+Each example is a standalone project, with instructions in its own README.
+
 ## 🗄️&nbsp; Data
 
-- [Spring Data JDBC SQLite](arconia-data/arconia-data-jdbc-sqlite)
+| Example | What it shows |
+|---|---|
+| [SQLite with Spring Data JDBC](arconia-data/jdbc-sqlite) | An embedded database with full-text search, and no server to run |
 
 ## 🚀&nbsp; Dev Services
 
-- [Spring Cloud AWS Floci](arconia-dev-services/spring-cloud-aws-floci)
-- [Spring Data JDBC PostgreSQL](arconia-dev-services/spring-data-jdbc-postgresql)
-- [Spring Data JDBC PostgreSQL with Volume](arconia-dev-services/spring-data-jdbc-postgresql-volume)
-- [Spring Data JPA MariaDB](arconia-dev-services/spring-data-jpa-mariadb)
-- [Spring Data JPA MySQL](arconia-dev-services/spring-data-jpa-mysql)
-- [Spring Data JPA Oracle](arconia-dev-services/spring-data-jpa-oracle)
-- [Spring Data JPA PostgreSQL](arconia-dev-services/spring-data-jpa-postgresql)
-- [Spring Data MongoDB](arconia-dev-services/spring-data-mongodb)
-- [Spring Data MongoDB Atlas](arconia-dev-services/spring-data-mongodb-atlas)
-- [Spring Data Redis](arconia-dev-services/spring-data-redis)
-- [Spring RabbitMQ](arconia-dev-services/spring-rabbitmq)
-- [Spring Security OAuth2 Client with Keycloak](arconia-dev-services/spring-security-oauth2-client-keycloak)
-- [Spring Security OAuth2 Resource Server with Keycloak](arconia-dev-services/spring-security-oauth2-resource-server-keycloak)
+| Example | What it shows |
+|---|---|
+| [Floci AWS with Spring Cloud AWS](arconia-dev-services/spring-cloud-aws-floci) | DynamoDB, SQS, and S3 on your machine, with the resources created by a script |
+| [MariaDB with Spring Data JPA](arconia-dev-services/spring-data-jpa-mariadb) | Price history with a system-versioned table |
+| [MongoDB with Spring Data MongoDB](arconia-dev-services/spring-data-mongodb) | Embedded documents and an aggregation pipeline |
+| [MongoDB Atlas with Spring AI](arconia-dev-services/spring-data-mongodb-atlas) | Search by meaning with Vector Search |
+| [MySQL with Spring Data JPA](arconia-dev-services/spring-data-jpa-mysql) | Full-text search |
+| [Oracle with Spring Data JPA](arconia-dev-services/spring-data-jpa-oracle) | Documents in a native JSON column |
+| [PostgreSQL with Spring Data JDBC](arconia-dev-services/spring-data-jdbc-postgresql) | Documents in a JSONB column, and a test slice using the Dev Service |
+| [PostgreSQL with a Volume](arconia-dev-services/spring-data-jdbc-postgresql-volume) | Data kept across application restarts, in dev mode only |
+| [PostgreSQL with Spring Data JPA](arconia-dev-services/spring-data-jpa-postgresql) | Lists in an array column |
+| [RabbitMQ with Spring AMQP](arconia-dev-services/spring-rabbitmq) | Orders processed through a queue, with a dead-letter queue |
+| [Redis with Spring Data Redis](arconia-dev-services/spring-data-redis) | Reservations that expire on their own |
+| [Keycloak with Spring Security OAuth2 Client](arconia-dev-services/spring-security-oauth2-client-keycloak) | Login with OpenID Connect, and no OAuth2 configuration |
+| [Keycloak with Spring Security OAuth2 Resource Server](arconia-dev-services/spring-security-oauth2-resource-server-keycloak) | An API protected with access tokens, sharing Keycloak with the client |
 
 ## 🦆&nbsp; Docling
 
-- [Document Processing](arconia-docling/document-processing)
-- [Retrieval Augmented Generation](arconia-docling/retrieval-augmented-generation)
+| Example | What it shows |
+|---|---|
+| [Document Processing](arconia-docling/document-processing) | Documents converted into Markdown |
+| [Retrieval Augmented Generation](arconia-docling/retrieval-augmented-generation) | Questions about a PDF file answered with Spring AI |
 
 ## 🚩&nbsp; Feature Flags
 
-- [OpenFeature with Multiple Providers](arconia-openfeature/multi-provider)
-- [OpenFeature with the Properties Provider](arconia-openfeature/properties-provider)
-- [OpenFeature with the Unleash Provider](arconia-openfeature/unleash-provider)
+| Example | What it shows |
+|---|---|
+| [OpenFeature with Multiple Providers](arconia-openfeature/multi-provider) | Unleash and configuration properties chained together |
+| [OpenFeature with the Properties Provider](arconia-openfeature/properties-provider) | Flags defined in the configuration of the application |
+| [OpenFeature with the Unleash Provider](arconia-openfeature/unleash-provider) | Flags managed in Unleash, and their telemetry |
 
 ## 🏢&nbsp; Multitenancy
 
-- [Feature Flags](arconia-multitenancy/feature-flags)
-- [Tenant Details Properties](arconia-multitenancy/tenant-details-properties)
-- [Tenant Details JDBC](arconia-multitenancy/tenant-details-jdbc)
-- [Web HTTP Server](arconia-multitenancy/web-http-server)
+| Example | What it shows |
+|---|---|
+| [Feature Flags](arconia-multitenancy/feature-flags) | Features that are only on for some tenants |
+| [Tenant Details from a Database](arconia-multitenancy/tenant-details-jdbc) | Tenants added and disabled while the application runs |
+| [Tenant Details from Properties](arconia-multitenancy/tenant-details-properties) | Tenants defined in the configuration of the application |
+| [Tenant Resolution](arconia-multitenancy/tenant-resolution) | The tenant of a request from a subdomain, a header, or a cookie |
 
 ## 🔭&nbsp; Observability
 
-- [OpenTelemetry Observability Signals](arconia-opentelemetry/observability-signals)
-- [Spring AI and Langfuse](arconia-opentelemetry/spring-ai-langfuse)
-- [Spring AI and LangSmith](arconia-opentelemetry/spring-ai-langsmith)
-- [Spring AI and OpenInference](arconia-openinference)
-- [Spring AI and OpenLit](arconia-opentelemetry/spring-ai-openlit)
-- [Spring AI and Traceloop](arconia-opentelemetry/spring-ai-traceloop)
+| Example | What it shows |
+|---|---|
+| [OpenTelemetry Logs, Metrics, and Traces](arconia-opentelemetry/logs-metrics-traces) | The Micrometer and OpenTelemetry APIs combined in the same application |
+| [Spring AI and Arize Phoenix](arconia-opentelemetry/spring-ai-phoenix) | The OpenInference conventions |
+| [Spring AI and Langfuse](arconia-opentelemetry/spring-ai-langfuse) | The Langfuse conventions |
+| [Spring AI and LangSmith](arconia-opentelemetry/spring-ai-langsmith) | The LangSmith conventions (cloud service) |
+| [Spring AI and OpenLIT](arconia-opentelemetry/spring-ai-openlit) | The OpenLIT conventions |
+| [Spring AI and Traceloop](arconia-opentelemetry/spring-ai-traceloop) | The OpenLLMetry conventions (cloud service) |
 
 ## 🛡️&nbsp; Security
 

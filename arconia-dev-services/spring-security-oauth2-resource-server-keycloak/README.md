@@ -1,6 +1,6 @@
-# Arconia Keycloak Dev Services with Spring Security OAuth2 Resource Server
+# Keycloak Dev Service with Spring Security OAuth2 Resource Server
 
-Application that demonstrates the use of [Arconia Dev Services](https://docs.arconia.io/arconia/latest/index.html) for [Keycloak](https://docs.arconia.io/arconia/latest/dev-services/keycloak/) with Spring Security OAuth2 Resource Server. When running the application in dev mode or integration tests, a Keycloak server will be automatically started using Testcontainers, a realm with a client and users will be imported, and the JWT issuer will be automatically configured. As a developer, all you need to do is to add the `arconia-dev-services-keycloak` dependency to your project. Notice how the application contains no OAuth2 configuration at all.
+Application that demonstrates the use of [Arconia Dev Services](https://docs.arconia.io/arconia/latest/dev-services/) for [Keycloak](https://docs.arconia.io/arconia/latest/dev-services/keycloak/) with Spring Security OAuth2 Resource Server. When running the application in dev mode or integration tests, a Keycloak server will be automatically started using Testcontainers, a realm with a client and users will be imported, and the JWT issuer will be automatically configured. As a developer, all you need to do is to add the `arconia-dev-services-keycloak` dependency to your project. Notice how the application contains no OAuth2 configuration at all.
 
 ## Pre-requisites
 

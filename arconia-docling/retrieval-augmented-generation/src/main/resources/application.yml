@@ -1,11 +1,14 @@
 spring:
   application:
-    name: docling-rag
+    name: docling-retrieval-augmented-generation
 
   ai:
     ollama:
       init:
         pull-model-strategy: when-missing
+        # The application has no use for a decision model.
+        decision:
+          include: false
       chat:
         model: qwen3.5:4b
       embedding:

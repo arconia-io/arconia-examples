@@ -6,23 +6,23 @@ import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbParti
 @DynamoDbBean
 public class Book {
 
-	private Long id;
+	private String id;
 	private String title;
 
 	public Book() {
 	}
 
-	public Book(Long id, String title) {
+	public Book(String id, String title) {
 		this.id = id;
 		this.title = title;
 	}
 
 	@DynamoDbPartitionKey
-	public Long getId() {
+	public String getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(String id) {
 		this.id = id;
 	}
 

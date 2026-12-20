@@ -1,20 +1,27 @@
 spring:
   application:
-    name: tenant-details-properties
+    name: multitenancy-tenant-details-properties
 
 management:
   endpoints:
     web:
       exposure:
-        include: "*"
+        include: health, tenants
 
 arconia:
   multitenancy:
     details:
       tenants:
         - identifier: dukes
+          attributes:
+            name: Dukes Books
+            currency: EUR
         - identifier: beans
+          attributes:
+            name: Beans & Books
+            currency: DKK
         - identifier: pixie
           enabled: false
           attributes:
-            status: onboarding
+            name: Pixie Tales
+            currency: GBP

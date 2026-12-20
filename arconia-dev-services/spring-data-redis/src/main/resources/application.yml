@@ -1,3 +1,6 @@
 spring:
   application:
     name: spring-data-redis
+
+bookshop:
+  reservation-time: 2m

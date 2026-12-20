@@ -21,6 +21,7 @@ Each example is a standalone project, with instructions in its own README.
 | Example | What it shows |
 |---|---|
 | [Floci AWS with Spring Cloud AWS](arconia-dev-services/spring-cloud-aws-floci) | DynamoDB, SQS, and S3 on your machine, with the resources created by a script |
+| [Kafka with Spring for Apache Kafka](arconia-dev-services/spring-kafka) | Events read by two consumer groups, one of which replays them |
 | [MariaDB with Spring Data JPA](arconia-dev-services/spring-data-jpa-mariadb) | Price history with a system-versioned table |
 | [MongoDB with Spring Data MongoDB](arconia-dev-services/spring-data-mongodb) | Embedded documents and an aggregation pipeline |
 | [MongoDB Atlas with Spring AI](arconia-dev-services/spring-data-mongodb-atlas) | Search by meaning with Vector Search |

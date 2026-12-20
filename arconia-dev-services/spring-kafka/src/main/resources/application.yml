@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: spring-kafka
+  kafka:
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+    consumer:
+      # A consumer group with no history starts from the first event of the topic.
+      auto-offset-reset: earliest

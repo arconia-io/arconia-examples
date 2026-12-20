@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: spring-jms-artemis
+
+library:
+  loan-time: 30s

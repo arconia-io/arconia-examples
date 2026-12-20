@@ -20,6 +20,8 @@ Each example is a standalone project, with instructions in its own README.
 
 | Example | What it shows |
 |---|---|
+| [Artemis with Spring JMS](arconia-dev-services/spring-jms-artemis) | Reminders the broker holds until they are due |
+| [Elasticsearch with Spring Data Elasticsearch](arconia-dev-services/spring-data-elasticsearch) | Search that accepts typos, with results counted by genre |
 | [Floci AWS with Spring Cloud AWS](arconia-dev-services/spring-cloud-aws-floci) | DynamoDB, SQS, and S3 on your machine, with the resources created by a script |
 | [Kafka with Spring for Apache Kafka](arconia-dev-services/spring-kafka) | Events read by two consumer groups, one of which replays them |
 | [LLDAP with Spring Security LDAP](arconia-dev-services/spring-security-ldap-lldap) | Login with the users of an LDAP directory, whose groups become roles |
@@ -27,6 +29,7 @@ Each example is a standalone project, with instructions in its own README.
 | [MongoDB with Spring Data MongoDB](arconia-dev-services/spring-data-mongodb) | Embedded documents and an aggregation pipeline |
 | [MongoDB Atlas with Spring AI](arconia-dev-services/spring-data-mongodb-atlas) | Search by meaning with Vector Search |
 | [MySQL with Spring Data JPA](arconia-dev-services/spring-data-jpa-mysql) | Full-text search |
+| [Neo4j with Spring Data Neo4j](arconia-dev-services/spring-data-neo4j) | Recommendations from what other readers read |
 | [Oracle with Spring Data JPA](arconia-dev-services/spring-data-jpa-oracle) | Documents in a native JSON column |
 | [PostgreSQL with Spring Data JDBC](arconia-dev-services/spring-data-jdbc-postgresql) | Documents in a JSONB column, and a test slice using the Dev Service |
 | [PostgreSQL with a Volume](arconia-dev-services/spring-data-jdbc-postgresql-volume) | Data kept across application restarts, in dev mode only |

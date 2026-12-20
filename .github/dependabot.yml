@@ -4,6 +4,7 @@ updates:
     directories:
       - "/arconia-data/jdbc-sqlite"
       - "/arconia-dev-services/spring-cloud-aws-floci"
+      - "/arconia-dev-services/spring-data-elasticsearch"
       - "/arconia-dev-services/spring-data-jdbc-postgresql"
       - "/arconia-dev-services/spring-data-jdbc-postgresql-volume"
       - "/arconia-dev-services/spring-data-jpa-mariadb"
@@ -12,7 +13,9 @@ updates:
       - "/arconia-dev-services/spring-data-jpa-postgresql"
       - "/arconia-dev-services/spring-data-mongodb"
       - "/arconia-dev-services/spring-data-mongodb-atlas"
+      - "/arconia-dev-services/spring-data-neo4j"
       - "/arconia-dev-services/spring-data-redis"
+      - "/arconia-dev-services/spring-jms-artemis"
       - "/arconia-dev-services/spring-kafka"
       - "/arconia-dev-services/spring-rabbitmq"
       - "/arconia-dev-services/spring-security-ldap-lldap"

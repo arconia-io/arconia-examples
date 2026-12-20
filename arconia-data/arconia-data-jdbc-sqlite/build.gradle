@@ -1,12 +1,12 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '4.2.0'
+	id 'org.springframework.boot' version '4.2.1'
 	id 'io.spring.dependency-management' version '1.1.7'
-	id 'org.graalvm.buildtools.native' version '1.1.20'
+	id 'org.graalvm.buildtools.native' version '1.1.21'
 	id 'org.cyclonedx.bom' version '3.6.1'
 }
 
-group = 'io.arconia'
+group = 'io.arconia.demo'
 version = '0.0.1-SNAPSHOT'
 
 java {
@@ -33,16 +33,15 @@ dependencies {
 	developmentOnly 'io.arconia:arconia-dev'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 
-	testImplementation "org.springframework.boot:spring-boot-starter-data-jdbc-test"
+	testImplementation 'io.arconia:arconia-data-jdbc-sqlite-spring-boot-starter-test'
 	testImplementation "org.springframework.boot:spring-boot-starter-flyway-test"
-	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test"
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 dependencyManagement {
 	imports {
-		mavenBom "io.arconia:arconia-bom:0.35.0"
+		mavenBom "io.arconia:arconia-bom:1.0.0-SNAPSHOT"
 	}
 }
 

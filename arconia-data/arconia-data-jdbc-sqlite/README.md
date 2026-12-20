@@ -58,4 +58,4 @@ Alternatively, you can use the [Arconia CLI](https://docs.arconia.io/arconia-cli
 arconia test
 ```
 
-Each test class uses a new database file in a temporary directory, so the tests never touch the `books.db` file of the application.
+The `arconia-data-jdbc-sqlite-spring-boot-starter-test` dependency gives each test class a temporary database of its own, so the tests need no database setup and never touch the `books.db` file of the application.

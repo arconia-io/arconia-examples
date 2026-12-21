@@ -54,7 +54,8 @@ jobs:
           arconia-opentelemetry/spring-ai-langsmith,
           arconia-opentelemetry/spring-ai-openlit,
           arconia-opentelemetry/spring-ai-phoenix,
-          arconia-opentelemetry/spring-ai-traceloop
+          arconia-opentelemetry/spring-ai-traceloop,
+          quick-start
         ]
     steps:
       - name: Check out source code

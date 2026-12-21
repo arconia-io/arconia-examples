@@ -10,6 +10,12 @@ A collection of examples and sample applications showcasing the features of
 
 Each example is a standalone project, with instructions in its own README.
 
+## ⚡&nbsp; Quick Start
+
+| Example | What it shows |
+|---|---|
+| [Quick Start](quick-start) | A bookshop with the main features: Dev Services, the Dev UI, OpenTelemetry, and the `dev` and `test` profiles |
+
 ## 🗄️&nbsp; Data
 
 | Example | What it shows |

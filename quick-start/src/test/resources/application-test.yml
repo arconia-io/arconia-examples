@@ -1,0 +1,4 @@
+logging:
+  level:
+    web: debug
+    org.springframework.jdbc.core: debug

@@ -12,6 +12,8 @@ The application processes book orders. Each step is [instrumented](https://docs.
 | `Warehouse` | OpenTelemetry `Meter` | The `bookshop.books.missing` counter |
 | `Courier` | Micrometer `@Observed` | The `collect order` span and the `bookshop.collection` timer |
 
+`Warehouse` gets its `Tracer` and `Meter` from the `OpenTelemetry` bean that Arconia configures, passing its own class name as the [instrumentation scope](https://opentelemetry.io/docs/concepts/instrumentation-scope/).
+
 The spans end up in the same trace, whichever API they come from: `pack order` and `collect order` are both children of `place order`. The logs are written with SLF4J as usual, and linked to the trace.
 
 The `@Observed` annotation needs the `spring-boot-starter-aspectj` dependency, and the `management.observations.annotations.enabled` property set to `true`.

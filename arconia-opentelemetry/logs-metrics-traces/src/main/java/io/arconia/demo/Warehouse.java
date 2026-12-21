@@ -1,9 +1,9 @@
 package io.arconia.demo;
 
+import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.metrics.LongCounter;
-import io.opentelemetry.api.metrics.Meter;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.StatusCode;
 import io.opentelemetry.api.trace.Tracer;
@@ -21,10 +21,12 @@ class Warehouse {
 	private final Tracer tracer;
 	private final LongCounter missingBooks;
 
-	// Arconia configures the Tracer and the Meter, next to the Micrometer ObservationRegistry and MeterRegistry.
-	Warehouse(Tracer tracer, Meter meter) {
-		this.tracer = tracer;
-		this.missingBooks = meter.counterBuilder("bookshop.books.missing")
+	// Arconia configures the OpenTelemetry bean. The name passed to it is the instrumentation scope,
+	// which tells what part of the application the telemetry comes from.
+	Warehouse(OpenTelemetry openTelemetry) {
+		this.tracer = openTelemetry.getTracer(Warehouse.class.getName());
+		this.missingBooks = openTelemetry.getMeter(Warehouse.class.getName())
+			.counterBuilder("bookshop.books.missing")
 			.setDescription("Number of books ordered but not in stock")
 			.setUnit("{book}")
 			.build();

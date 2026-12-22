@@ -23,10 +23,14 @@ arconia:
   otel:
     exporter:
       otlp:
-        endpoint: "https://api.traceloop.com"
         headers:
           "Authorization": "Bearer ${TRACELOOP_API_KEY}"
     logs:
       enabled: false
     metrics:
       enabled: false
+    traces:
+      exporter:
+        otlp:
+          # Set for the signal, so that an IDE setting OTEL_EXPORTER_OTLP_ENDPOINT doesn't redirect the traces.
+          endpoint: "https://api.traceloop.com/v1/traces"

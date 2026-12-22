@@ -21,7 +21,7 @@ The traces are sent to the [Traceloop](https://app.traceloop.com) cloud service.
 export TRACELOOP_API_KEY=<your_api_key>
 ```
 
-The endpoint and the headers are set in `src/main/resources/application.yml`, under `arconia.otel.exporter.otlp`.
+The endpoint and the headers are set in `src/main/resources/application.yml`, under `arconia.otel.traces.exporter.otlp` and `arconia.otel.exporter.otlp`.
 
 ## Running the application
 

@@ -21,7 +21,7 @@ The traces are sent to the [LangSmith](https://eu.smith.langchain.com) cloud ser
 export LANGSMITH_API_KEY=<your_api_key>
 ```
 
-The application sends the traces to the EU region. For another region, change the `arconia.otel.exporter.otlp.endpoint` property in `src/main/resources/application.yml`.
+The application sends the traces to the EU region. For another region, change the `arconia.otel.traces.exporter.otlp.endpoint` property in `src/main/resources/application.yml`.
 
 ## Running the application
 

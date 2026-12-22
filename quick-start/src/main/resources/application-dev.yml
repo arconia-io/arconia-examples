@@ -1,3 +1,20 @@
+# Keep HTTP/Protobuf, the only protocol supported by the starter out of the box, even when the IDE
+# sets OTEL_EXPORTER_OTLP_PROTOCOL=grpc. The protocol of a signal takes precedence over the common one.
+arconia:
+  otel:
+    logs:
+      exporter:
+        otlp:
+          protocol: http-protobuf
+    metrics:
+      exporter:
+        otlp:
+          protocol: http-protobuf
+    traces:
+      exporter:
+        otlp:
+          protocol: http-protobuf
+
 management:
   endpoints:
     web:
